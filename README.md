@@ -1,82 +1,29 @@
-# 👨‍💻 Abdallah Thyab - Computer Engineer Portfolio
+# Abdallah Thyab · Engineering portfolio
 
-> **A modern, responsive portfolio website for a Computer Engineering student.**  
-> *Showcasing skills, projects, and professional background with clean design.*
+A Next.js 16 App Router site built with React 19 and TypeScript. The home page connects six engineering disciplines to four case studies, community experience, notes and contact channels. Netlify serves the generated static files.
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge)](https://abdallah-thyab.netlify.app/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github)](https://github.com/AbdallahThyab1) [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/abdallah-thyab-dev/)
+## Local workflow
 
----
+Use Node.js 22 to match Netlify. Run these commands from the repository root.
 
-## 📌 Overview
+```sh
+npm ci
+npm run dev
+```
 
-A personal portfolio website built to showcase my journey as a Computer Engineering student, my technical skills, and the projects I've developed.
+Before submitting changes, run `npm run typecheck` and `npm run build`. The build generates `out/`, including the sitemap and HTML for every project. Use a static host with clean URLs when testing the export. Netlify maps the project paths to their exported HTML files. Keep the publish directory, Node version and plugin settings in `netlify.toml` in sync with the export configuration in `next.config.ts`.
 
-- **Purpose:** Create a professional online presence to display my work and connect with potential employers or collaborators
-- **Built for:** Recruiters, fellow developers, and anyone interested in my work
-- **What makes it different:** Clean, minimalist design with focus on readability and smooth user experience, built with pure HTML and CSS
+## Editing the site
 
----
+- **Home and navigation** — `app/page.tsx` contains the introduction, profile, education, experience and notes. `app/navigation.tsx` owns the section links and mobile menu. Keep the legacy `#skills` and `#work` targets.
+- **Engineering** — `app/engineering.tsx` pairs each native control with a circuit board layer, a description and a project or experience link. The illustration uses SVG and CSS transforms.
+- **Projects** — `app/projects.ts` supplies the gallery, static parameters, case studies and sitemap. Check each project against its source before updating the text. `app/project-gallery.tsx` renders the previews. NextStep and StoreMaster screenshots in `public/projects/` were captured from the project sources. StoreMaster displays demo data. Mihnati is a concept diagram. School Database System illustrates the relationships in the full SQL schema.
+- **Archive** — `app/archive.tsx` keeps additional work accessible without a network request. Opening the archive loads recent public repositories through the GitHub API. Rate limits or network failures leave a link to GitHub.
+- **Contact** — `app/contact.tsx` holds the shared links and brand SVGs. Discord copying uses the Clipboard API on HTTPS or localhost and selects the username for manual copying if access fails.
+- **Visual system** — see `DESIGN.md`, the tokens and hero rules in `app/globals.css`, and section styles in `app/portfolio.css`. Local development skills live in `.agents/skills/` and are independent of the site build.
 
-## 🎬 Demo
+## Media and verification
 
-> 🌐 **[View live portfolio](https://abdallah-thyab.netlify.app/)**  
-> *Fully responsive - works on all devices*
+`public/hero/` contains both 12-second H.264 loops, the WebP poster, Manrope and its license. `app/hero-film.tsx` chooses the mobile crop at up to 600 CSS pixels, pauses offscreen and honors reduced motion before requesting a video. No Cloudinary account, API key or rendering software is required.
 
-
----
-
-## ✨ Features
-
-- ✅ **Fully Responsive** — Perfect on mobile, tablet, and desktop
-- ✅ **Smooth Navigation** — Clean menu with section links
-- ✅ **Hero Section** — Professional introduction
-- ✅ **About Section** — Detailed background and skills grid
-- ✅ **Skills Cards** — Programming, Web Development, and Databases
-- ✅ **Projects Showcase** — Display of 3 featured projects
-- ✅ **Contact Form** — Clean form layout for messages
-
----
-
-## 🛠️ Tech Stack
-
-| Layer | Technology |
-|-------|------------|
-| Markup | HTML5 |
-| Styling | CSS3 |
-| Icons | Font Awesome 6 |
-| Fonts | Google Fonts (Inter) |
-| Hosting | Netlify |
-
----
-
-## 🚀 Featured Projects
-
-### 1. PLMS - Premium Electronics Store
-E-commerce electronics store website
-- 🔗 [Live Demo](https://plms-ps.netlify.app/)
-
-### 2. Tawjihi Platform
-Website UI designed using Canva
-- 🔗 [Live Demo](https://abdallahthyab1.github.io/tawjihi-platform/)
-
-### 3. LaslesVPN Landing Page
-Landing page designed from Figma
-- 🔗 [Live Demo](https://abdallahthyab1.github.io/laslesvpn-landing-page/)
-
----
-
-## 📞 Contact
-
-**Abdallah Thyab** - Computer Engineering Student
-
-- 📧 Email: [1abdallahthyab@gmail.com](mailto:1abdallahthyab@gmail.com)
-- 📱 Phone: +970 598786853
-- 💼 LinkedIn: [Abdallah Thyab](https://www.linkedin.com/in/abdallah-thyab-dev/)
-- 🐙 GitHub: [AbdallahThyab1](https://github.com/AbdallahThyab1)
-- 💬 Codeforces: [AbdallahThyab](https://codeforces.com/profile/AbdallahThyab)
-
----
-
-## 📄 License
-
-© 2025 Abdallah Thyab. All rights reserved.
+Check the home page and each route under `/projects/` on desktop and a narrow phone. Test keyboard navigation, Escape in the mobile menu, all six discipline selectors, archive loading and fallback, pause and resume, reduced motion, and both clipboard outcomes. Confirm each case study has a unique title, canonical URL and a route in `/sitemap.xml`.

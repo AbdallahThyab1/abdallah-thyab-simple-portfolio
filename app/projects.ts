@@ -52,14 +52,14 @@ export const projects: Project[] = [
     demo: 'https://store-master-2026.netlify.app/',
     discipline: 'Browser application design',
     summary:
-      'StoreMaster connects product records, sales, stock levels and profit calculations in one dashboard.',
+      'StoreMaster connects product records, sales, stock levels and sales reports in one dashboard.',
     stack: ['JavaScript', 'HTML', 'CSS'],
     problem:
       'Recording a sale in one place and updating inventory in another makes it easy to lose track of remaining stock or confuse sales revenue with profit.',
     approach:
-      'A product record brings together quantity, cost and selling price. Processing a sale reduces the available quantity and updates revenue, daily profit and product-level figures.',
+      'A product record stores the name, price and quantity. A sale reduces the available stock and records the unit price, quantity sold and total for the transaction.',
     decision:
-      'Plain JavaScript handles the calculations and updates the dashboard without a framework or database. This makes the transaction flow easy to inspect, but the in-memory model is suited to a demonstration rather than permanent bookkeeping.',
+      'JavaScript keeps the product and sales arrays in memory for the session. The reports labeled “profit” sum sale totals. They measure revenue because the model does not record costs.',
   },
   {
     slug: 'school-management-database',

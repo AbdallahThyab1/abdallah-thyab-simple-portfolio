@@ -57,95 +57,59 @@ export function ProjectVisual({ item }: Props) {
         </div>
       </div>
     );
-  if (item.slug === 'nextstep')
+  if (item.slug === 'school-management-database')
     return (
-      <div className="project-visual nextstep">
-        <div className="visual-header mono">
-          <span>02 / AI-POWERED PLATFORM</span>
-          <span>CONCEPT DIAGRAM</span>
-        </div>
-        <div className="roadmap-diagram">
-          <div className="flow-node">
-            <span className="flow-number">01</span>
-            <div>
-              <strong>Assessment</strong>
-              <small>Skills &amp; goals</small>
-            </div>
-          </div>
-          <div className="flow-line"></div>
-          <div className="flow-node central">
-            <span className="flow-number">02</span>
-            <div>
-              <strong>Gemini AI</strong>
-              <small>Personalized analysis</small>
-            </div>
-          </div>
-          <div className="flow-line"></div>
-          <div className="flow-node">
-            <span className="flow-number">03</span>
-            <div>
-              <strong>Your roadmap</strong>
-              <small>Learn · practice · track</small>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  const store = item.slug === 'store-management-system';
-  return (
-    <div className={'project-visual ' + (store ? 'sales' : 'schema')}>
-      <div className="visual-header mono">
-        <span>{store ? '03 / STOREMASTER' : '04 / MYSQL'}</span>
-        <span>{store ? 'ILLUSTRATIVE DATA' : 'RELATIONSHIPS'}</span>
-      </div>
-      {store ? (
-        <div className="ledger">
-          <div className="project-meta">
-            <span>SALE / 01</span>
-            <span>2 units</span>
-          </div>
-          <strong>$48.00</strong>
-          <div className="ledger-bar" />
-          <div className="project-meta">
-            <span>Cost · $30</span>
-            <span>Profit · $18</span>
-          </div>
-        </div>
-      ) : (
+      <div className="project-visual schema">
+        <div className="visual-header mono">MYSQL / TABLE RELATIONSHIPS</div>
         <div className="entities">
           <span>
-            Students<small>student_id</small>
+            Students<small>id</small>
           </span>
           <span>
             Results
             <small>
-              student_id
+              studentId
               <br />
-              exam_id
-              <br />
-              mark
+              examcode
             </small>
           </span>
           <span>
-            Exams<small>exam_id</small>
+            Exams<small>code</small>
           </span>
         </div>
-      )}
-    </div>
+      </div>
+    );
+  return (
+    <figure className="project-visual capture">
+      <img
+        loading="lazy"
+        width="1280"
+        height="815"
+        src={'/projects/' + item.repo + '.webp'}
+        alt={
+          item.slug === 'nextstep'
+            ? 'NextStep’s Arabic landing page and programming path preview'
+            : 'StoreMaster product, sales and reporting controls'
+        }
+      />
+      <figcaption>
+        {item.slug === 'nextstep' ? 'NextStep · Arabic home page' : 'StoreMaster · Demo data'}
+      </figcaption>
+    </figure>
   );
 }
 
 export default function ProjectGallery() {
   return (
     <div className="featured-grid">
-      {projects.map((item) => (
+      {projects.map((item, index) => (
         <article className="featured" key={item.slug}>
           <div aria-hidden="true">
             <ProjectVisual item={item} />
           </div>
           <div className="featured-content">
             <p className="kicker">
-              {item.discipline}
+              0{index + 1} / {item.discipline}
               {item.slug === 'mihnati' && ' · In development'}
             </p>
             <h3>{item.name}</h3>

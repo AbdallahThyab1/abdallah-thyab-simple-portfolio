@@ -10,7 +10,7 @@ type Repository = {
   archived: boolean;
   pushed_at: string;
 };
-const profile = 'https://github.com/AbdallahThyab1';
+import { github as profile } from './projects';
 export default function Repositories() {
   const feed = useRef<HTMLDivElement>(null);
   const [repos, setRepos] = useState<Repository[]>([]);
@@ -37,6 +37,9 @@ export default function Repositories() {
             data
               .filter(
                 (r) =>
+                  typeof r?.name === 'string' &&
+                  r.html_url === profile + '/' + r.name &&
+                  Number.isFinite(Date.parse(r.pushed_at)) &&
                   !r.fork &&
                   !r.archived &&
                   r.name.toLowerCase() !== 'abdallah-thyab-simple-portfolio' &&
@@ -76,7 +79,7 @@ export default function Repositories() {
       {status === 'unavailable' && (
         <p className="feed-state" role="status">
           The live feed is unavailable right now.{' '}
-          <a href={`${profile}?tab=repositories`}>Browse repositories on GitHub ↗</a>
+          <a href={`${profile}?tab=repositories`}>Browse repositories on GitHub →</a>
         </p>
       )}
       {status === 'ready' &&
