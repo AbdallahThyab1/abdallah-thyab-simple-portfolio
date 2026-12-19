@@ -1,3 +1,6 @@
+import Navigation from './navigation';
+import ProjectGallery from './project-gallery';
+import { projects } from './projects';
 import HeroFilm from './hero-film';
 import DiscordCopy from './discord-copy';
 import Repositories from './repositories';
@@ -5,10 +8,10 @@ import Repositories from './repositories';
 export default function Home() {
   return (<>
     <a className="skip-link" href="#main">Skip to content</a>
-    <header className="header" id="top"><div className="shell nav"><a className="brand" href="#top" aria-label="Abdallah Thyab home"><span className="brand-mark">AT<span>.</span></span><span className="brand-name">Abdallah Thyab</span></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#about">About</a></nav><a className="nav-contact" href="mailto:1abdallahthyab@gmail.com">Contact <Arrow /></a></div></header>
-    <main id="main">
+    <Navigation />
+    <main id="main"><div id="top" />
 
-      <section className="hero" aria-labelledby="hero-title">
+      <section className="hero" id="home" aria-labelledby="hero-title">
         <HeroFilm />
         <div className="shell hero-content">
           <p className="kicker hero-kicker"><i className="signal"></i> SOFTWARE &amp; COMPUTER SYSTEMS ENGINEERING</p>
@@ -16,7 +19,7 @@ export default function Home() {
           <p className="hero-role">Software Engineer<br /><span>Computer Systems Engineering student.</span></p>
           <p className="hero-description">I build mobile applications, backend services and AI-integrated software. My engineering studies shape how I approach problems, design systems and turn ideas into working applications.</p>
           <div className="hero-actions">
-            <a className="button primary" href="#work">Explore my work <Arrow down /></a>
+            <a className="button primary" href="#projects">Explore projects <Arrow down /></a>
             <a className="button secondary" href="https://github.com/AbdallahThyab1">GitHub <Arrow /></a>
             <a className="simple-link" href="https://www.linkedin.com/in/abdallah-thyab-dev">LinkedIn <Arrow /></a>
           </div>
@@ -25,20 +28,46 @@ export default function Home() {
       <div className="shell">
       <div className="identity"><div className="identity-person"><div className="avatar" aria-hidden="true"><span>AT</span><div className="avatar-photo"></div></div><div><strong>Based in Palestine</strong><span>Arab American University · Since 2024</span></div></div><div className="identity-tags"><span><i></i> Mobile applications</span><span><i></i> Backend development</span><span><i></i> AI integration</span></div></div>
 
-      <section className="section" id="work"><div className="section-head"><div><p className="kicker"><span>01</span> / PROJECTS</p><h2>Selected work<span className="accent">.</span></h2></div><p className="section-note">Applications, systems and experiments from my engineering journey.</p></div><div className="featured-grid">
-        <article className="featured"><div className="project-visual mihnati"><div className="visual-header mono"><span>01 / MOBILE APPLICATION</span><span>CONCEPT DIAGRAM</span></div><div className="diagram mobile-diagram"><div className="diagram-node side-node"><span>AI</span><small>Gemini</small></div><div className="diagram-line"></div><div className="phone"><div className="phone-top"></div><div className="phone-screen"><span className="phone-name">mihnati<span>.</span></span><div className="search-visual">⌕ <span>Find local services</span></div><div className="map-visual"><div className="road r1"></div><div className="road r2"></div><div className="road r3"></div><i className="pin p1"></i><i className="pin p2"></i><i className="pin p3"></i></div><div className="phone-bars"><i></i><i></i></div></div></div><div className="diagram-line"></div><div className="diagram-node side-node"><span>DB</span><small>Supabase</small></div></div></div><div className="featured-content"><div className="project-meta"><span>LOCAL SERVICES</span><span className="state"><i></i> In development</span></div><h3>Mihnati</h3><p>Mobile discovery for local services in Palestine, combining natural-language AI search, service categories and an interactive provider map.</p><div className="tags"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Supabase</span><span>Gemini</span></div></div></article>
+      <section className="section" id="about"><div className="section-head"><div><p className="kicker"><span>01</span> / BACKGROUND</p><h2>A little about me<span className="accent">.</span></h2></div></div><div className="about-grid"><div className="about-copy"><p className="large-copy">I’m interested in how software works as a system, not only how it looks on a screen.</p><p>I study Computer Systems Engineering at Arab American University and build practical applications using web, mobile, backend and AI technologies. I enjoy learning through projects, solving problems with others, and contributing to technology communities.</p><a className="text-link" href="https://www.linkedin.com/in/abdallah-thyab-dev">More on LinkedIn <span aria-hidden="true">↗</span></a></div><div className="education"><p className="kicker">EDUCATION</p><div><span className="mono dim">2024 — PRESENT</span><h3>Arab American University</h3><p>Bachelor’s in Computer Systems Engineering</p><p>Faculty of Engineering · Jenin, Palestine</p></div><div><span className="mono dim">2023 — 2024</span><h3>Silat adh Dhahr Industrial Secondary School</h3><p>Industrial Stream — Computer Maintenance</p><p>GPA: 95.9 / 100</p></div></div></div></section>
 
-        <article className="featured"><div className="project-visual nextstep"><div className="visual-header mono"><span>02 / AI-POWERED PLATFORM</span><span>CONCEPT DIAGRAM</span></div><div className="roadmap-diagram"><div className="flow-node"><span className="flow-number">01</span><div><strong>Assessment</strong><small>Skills &amp; goals</small></div></div><div className="flow-line"></div><div className="flow-node central"><span className="flow-number">✳</span><div><strong>Gemini AI</strong><small>Personalized analysis</small></div></div><div className="flow-line"></div><div className="flow-node"><span className="flow-number">03</span><div><strong>Your roadmap</strong><small>Learn · practice · track</small></div></div></div></div><div className="featured-content"><div className="project-meta"><span>EDUCATION / AI</span><span className="state">Project</span></div><h3>NextStep</h3><p>A learning platform that assesses programming skills and generates personalized learning roadmaps, with progress tracking across different development tracks.</p><div className="tags"><span>JavaScript</span><span>Node.js</span><span>Express.js</span><span>Gemini</span></div></div></article>
 
-      </div><div className="project-grid"><article className="project-card"><div className="project-meta"><span>03 / MOBILE DEVELOPMENT</span><span className="project-icon mobile" aria-hidden="true">▣</span></div><h3>NewsApp</h3><p>A React Native learning project with reusable components, local state, horizontally paged news cards and a structured codebase.</p><div className="tags"><span>React Native</span><span>Expo</span><span>JavaScript</span></div><div className="card-bottom"><span className="small-state">In development</span><div><a className="text-link" href="https://github.com/AbdallahThyab1/NewsApp">Source <span aria-hidden="true">↗</span></a></div></div></article>
-          <article className="project-card"><div className="project-meta"><span>04 / DATABASE DESIGN</span><span className="project-icon database" aria-hidden="true">▤</span></div><h3>School Database</h3><p>Relational modeling for students, teachers, classes and exams, with SQL joins and analytical queries.</p><div className="tags"><span>MySQL</span><span>SQL</span><span>Relational design</span></div><div className="card-bottom"><span className="small-state">Project</span><div><a className="text-link" href="https://github.com/AbdallahThyab1/school-management-database">Source <span aria-hidden="true">↗</span></a></div></div></article>
-          <article className="project-card"><div className="project-meta"><span>05 / EDUCATION</span><span className="project-icon education" aria-hidden="true">⌘</span></div><h3>Tawjihi Platform</h3><p>Arabic learning resources for Palestinian industrial secondary-school students, organized by subject and specialization.</p><div className="tags"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>RTL</span></div><div className="card-bottom"><span className="small-state">Project</span><div><a className="text-link" href="https://github.com/AbdallahThyab1/tawjihi-platform">Source <span aria-hidden="true">↗</span></a><a className="text-link" href="https://abdallahthyab1.github.io/tawjihi-platform/">Demo <span aria-hidden="true">↗</span></a></div></div></article>
-          <article className="project-card"><div className="project-meta"><span>06 / BUSINESS SOFTWARE</span><span className="project-icon store" aria-hidden="true">▥</span></div><h3>StoreMaster</h3><p>Inventory management, sales processing and profit analytics in a dependency-free dashboard.</p><div className="tags"><span>JavaScript</span><span>HTML</span><span>CSS</span></div><div className="card-bottom"><span className="small-state">Project</span><div><a className="text-link" href="https://github.com/AbdallahThyab1/store-management-system">Source <span aria-hidden="true">↗</span></a><a className="text-link" href="https://store-master-2026.netlify.app/">Demo <span aria-hidden="true">↗</span></a></div></div></article>
-          <article className="project-card"><div className="project-meta"><span>07 / WEB DEVELOPMENT</span><span className="project-icon web" aria-hidden="true">&lt;/&gt;</span></div><h3>PLMS</h3><p>Responsive electronics store interface with categorized products.</p><div className="tags"><span>HTML</span><span>CSS</span></div><div className="card-bottom"><span className="small-state">Prototype</span><div><a className="text-link" href="https://github.com/AbdallahThyab1/plms-store">Source <span aria-hidden="true">↗</span></a><a className="text-link" href="https://plms-ps.netlify.app/">Demo <span aria-hidden="true">↗</span></a></div></div></article>
-          <article className="project-card"><div className="project-meta"><span>08 / WEB DEVELOPMENT</span><span className="project-icon web" aria-hidden="true">&lt;/&gt;</span></div><h3>LaslesVPN</h3><p>Responsive implementation of a landing-page design.</p><div className="tags"><span>HTML</span><span>CSS</span></div><div className="card-bottom"><span className="small-state">Practice project</span><div><a className="text-link" href="https://github.com/AbdallahThyab1/laslesvpn-landing-page">Source <span aria-hidden="true">↗</span></a><a className="text-link" href="https://abdallahthyab1.github.io/laslesvpn-landing-page/">Demo <span aria-hidden="true">↗</span></a></div></div></article>
-        </div><Repositories /></section>
 
-      <section className="section" id="skills"><div className="section-head"><div><p className="kicker"><span>02</span> / CAPABILITIES</p><h2>Technical skills<span className="accent">.</span></h2></div><p className="section-note">Languages, frameworks and engineering practices I have studied or applied.</p></div><div className="skill-grid"><article className="skill-card"><span className="mono dim">/ 01</span><h3>Programming &amp; design</h3><div className="tags"><span>JavaScript</span><span>TypeScript</span><span>OOP</span><span>OOD</span><span>UML</span><span>Data Structures</span><span>Algorithms</span><span>System Design</span><span>Problem Solving</span></div></article>
+      <section className="section" id="expertise">
+        <div className="section-head">
+          <div><p className="kicker"><span>02</span> / ENGINEERING</p>
+          <h2>Engineering expertise<span className="accent">.</span></h2></div>
+        </div>
+        <div className="disciplines">
+          {projects.map((item, i) => <a key={item.slug} href={'/projects/' + item.slug}>
+            <span className="mono">0{i + 1}</span>
+            <h3>{item.discipline}</h3>
+            <p>{[
+              'Connect natural-language searches to a provider map in React Native.',
+              'Turn assessment responses into individual learning steps with Express and Gemini.',
+              'Keep inventory, revenue and profit in sync as sales are recorded.',
+              'Join student and exam records to analyze marks and find missing schedules.'
+            ][i]}</p>
+            <span className="text-link">{item.name} →</span>
+          </a>)}
+        </div>
+      </section>
+      <section className="section" id="projects">
+        <div className="section-head" id="work">
+          <div><p className="kicker"><span>03</span> / PROJECTS</p>
+          <h2>Selected projects<span className="accent">.</span></h2></div>
+          <p className="section-note">Four case studies covering mobile discovery, personalized learning, inventory and academic records.</p>
+        </div>
+        <ProjectGallery />
+        <details className="archive">
+          <summary>More projects &amp; GitHub activity</summary>
+          <div className="project-grid">
+<article className="project-card"><div className="project-meta"><span>01 / MOBILE DEVELOPMENT</span><span className="project-icon mobile" aria-hidden="true">▣</span></div><h3>NewsApp</h3><p>A React Native learning project with reusable components, local state, horizontally paged news cards and a structured codebase.</p><div className="tags"><span>React Native</span><span>Expo</span><span>JavaScript</span></div><div className="card-bottom"><span className="small-state">In development</span><div><a className="text-link" href="https://github.com/AbdallahThyab1/NewsApp">Source <span aria-hidden="true">↗</span></a></div></div></article>          <article className="project-card"><div className="project-meta"><span>02 / EDUCATION</span><span className="project-icon education" aria-hidden="true">⌘</span></div><h3>Tawjihi Platform</h3><p>Arabic learning resources for Palestinian industrial secondary-school students, organized by subject and specialization.</p><div className="tags"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>RTL</span></div><div className="card-bottom"><span className="small-state">Project</span><div><a className="text-link" href="https://github.com/AbdallahThyab1/tawjihi-platform">Source <span aria-hidden="true">↗</span></a><a className="text-link" href="https://abdallahthyab1.github.io/tawjihi-platform/">Demo <span aria-hidden="true">↗</span></a></div></div></article>          <article className="project-card"><div className="project-meta"><span>03 / WEB DEVELOPMENT</span><span className="project-icon web" aria-hidden="true">&lt;/&gt;</span></div><h3>PLMS</h3><p>Responsive electronics store interface with categorized products.</p><div className="tags"><span>HTML</span><span>CSS</span></div><div className="card-bottom"><span className="small-state">Prototype</span><div><a className="text-link" href="https://github.com/AbdallahThyab1/plms-store">Source <span aria-hidden="true">↗</span></a><a className="text-link" href="https://plms-ps.netlify.app/">Demo <span aria-hidden="true">↗</span></a></div></div></article>          <article className="project-card"><div className="project-meta"><span>04 / WEB DEVELOPMENT</span><span className="project-icon web" aria-hidden="true">&lt;/&gt;</span></div><h3>LaslesVPN</h3><p>Responsive implementation of a landing-page design.</p><div className="tags"><span>HTML</span><span>CSS</span></div><div className="card-bottom"><span className="small-state">Practice project</span><div><a className="text-link" href="https://github.com/AbdallahThyab1/laslesvpn-landing-page">Source <span aria-hidden="true">↗</span></a><a className="text-link" href="https://abdallahthyab1.github.io/laslesvpn-landing-page/">Demo <span aria-hidden="true">↗</span></a></div></div></article>
+          </div>
+          <Repositories />
+        </details>
+      </section>
+
+      <section className="section" id="skills"><div className="section-head"><div><p className="kicker"><span>04</span> / CAPABILITIES</p><h2>Technical skills<span className="accent">.</span></h2></div><p className="section-note">Languages, frameworks and engineering practices I have studied or applied.</p></div><div className="skill-grid"><article className="skill-card"><span className="mono dim">/ 01</span><h3>Programming &amp; design</h3><div className="tags"><span>JavaScript</span><span>TypeScript</span><span>OOP</span><span>OOD</span><span>UML</span><span>Data Structures</span><span>Algorithms</span><span>System Design</span><span>Problem Solving</span></div></article>
         <article className="skill-card"><span className="mono dim">/ 02</span><h3>Backend &amp; APIs</h3><div className="tags"><span>Node.js</span><span>Express.js</span><span>RESTful APIs</span><span>AI API Integration</span></div></article>
         <article className="skill-card"><span className="mono dim">/ 03</span><h3>Mobile &amp; web</h3><div className="tags"><span>React Native</span><span>Expo</span><span>React</span><span>HTML5</span><span>CSS3</span><span>Responsive Design</span></div></article>
         <article className="skill-card"><span className="mono dim">/ 04</span><h3>Data &amp; storage</h3><div className="tags"><span>SQL</span><span>MySQL</span><span>MongoDB</span><span>Supabase</span></div></article>
@@ -47,16 +76,24 @@ export default function Home() {
       </div><div className="focus-strip"><div><p className="kicker"><i className="signal"></i> CURRENT FOCUS</p><h3>Software systems &amp; applied AI</h3></div><p>Deepening my understanding of backend engineering, software architecture, operating systems and AI-augmented engineering.</p></div></section>
 
 
-      <section className="section" id="experience"><div className="section-head"><div><p className="kicker"><span>03</span> / EXPERIENCE</p><h2>Beyond the code<span className="accent">.</span></h2></div><p className="section-note">Technical communities, team coordination and hands-on training.</p></div><div className="experience-list"><article className="experience-item"><div className="time mono">Sep 2026 – Present</div><div><h3>KRRKN Palestine Branch</h3><p className="role">Co-Founder &amp; Vice Leader</p><p className="experience-desc">Helped launch the Palestine branch and coordinate its members and team activities.</p></div><span className="timeline-dot" aria-hidden="true"></span></article>
+      <section className="section" id="experience"><div className="section-head"><div><p className="kicker"><span>05</span> / EXPERIENCE</p><h2>Beyond the code<span className="accent">.</span></h2></div><p className="section-note">Technical communities, team coordination and hands-on training.</p></div><div className="experience-list"><article className="experience-item"><div className="time mono">Sep 2026 – Present</div><div><h3>KRRKN Palestine Branch</h3><p className="role">Co-Founder &amp; Vice Leader</p><p className="experience-desc">Helped launch the Palestine branch and coordinate its members and team activities.</p></div><span className="timeline-dot" aria-hidden="true"></span></article>
         <article className="experience-item"><div className="time mono">Aug 2026 – Present</div><div><h3>IEEE SIGHT</h3><p className="role">Project Management &amp; Event Team Member</p><p className="experience-desc">Contributed to event ideas, organization, task planning and timelines.</p></div><span className="timeline-dot" aria-hidden="true"></span></article>
         <article className="experience-item"><div className="time mono">Jul 2026 – Present</div><div><h3>IP-HSC Team AAUP</h3><p className="role">Technical Team Member</p><p className="experience-desc">Supported technical activities, competition questions and technical discussions.</p></div><span className="timeline-dot" aria-hidden="true"></span></article>
         <article className="experience-item"><div className="time mono">Jul 2026 – Present</div><div><h3>Gaza Sky Geeks</h3><p className="role">Market Ready Developer Training</p><p className="experience-desc">Studied OOP, system design, algorithms and web development; applied concepts in a collaborative project.</p></div><span className="timeline-dot" aria-hidden="true"></span></article>
       </div></section>
 
 
-      <section className="section" id="about"><div className="section-head"><div><p className="kicker"><span>04</span> / BACKGROUND</p><h2>A little about me<span className="accent">.</span></h2></div></div><div className="about-grid"><div className="about-copy"><p className="large-copy">I’m interested in how software works as a system, not only how it looks on a screen.</p><p>I study Computer Systems Engineering at Arab American University and build practical applications using web, mobile, backend and AI technologies. I enjoy learning through projects, solving problems with others, and contributing to technology communities.</p><a className="text-link" href="https://www.linkedin.com/in/abdallah-thyab-dev">More on LinkedIn <span aria-hidden="true">↗</span></a></div><div className="education"><p className="kicker">EDUCATION</p><div><span className="mono dim">2024 — PRESENT</span><h3>Arab American University</h3><p>Bachelor’s in Computer Systems Engineering</p><p>Faculty of Engineering · Jenin, Palestine</p></div><div><span className="mono dim">2023 — 2024</span><h3>Silat adh Dhahr Industrial Secondary School</h3><p>Industrial Stream — Computer Maintenance</p><p>GPA: 95.9 / 100</p></div></div></div></section>
-
-
+      <section className="section" id="notes">
+        <div className="section-head">
+          <div><p className="kicker"><span>06</span> / ENGINEERING NOTES</p>
+            <h2>The Systems Engineer<span className="accent">.</span></h2></div>
+          <p className="section-note">My engineering notebook brings together technical documentation, project exercises and reflections on learning with AI.</p>
+        </div>
+        <div className="study-actions">
+          <a className="button secondary" href="https://abdallahthyab1.github.io/the-systems-engineer/">Read notes</a>
+          <a className="text-link" href="https://github.com/AbdallahThyab1/the-systems-engineer">Notes on GitHub</a>
+        </div>
+      </section>
       <section className="contact" id="contact"><div><p className="kicker"><i className="signal"></i> GET IN TOUCH</p><h2>Let’s connect<span className="accent">.</span></h2><p>For engineering opportunities, collaboration or a conversation about software.</p></div>
         <div className="contact-links">
           <a className="button primary" href="mailto:1abdallahthyab@gmail.com">
