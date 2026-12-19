@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { Contact, Footer } from '../../contact';
 import Navigation from '../../navigation';
 import { projects, github } from '../../projects';
 import { ProjectVisual, Stack } from '../../project-gallery';
@@ -40,6 +41,7 @@ export default async function CaseStudy({ params }: Props) {
         Skip to content
       </a>
       <Navigation project />
+      <div id="top" />
       <main className="shell study" id="main">
         <a className="text-link" href="/#projects">
           All projects
@@ -74,7 +76,9 @@ export default async function CaseStudy({ params }: Props) {
             Next project · {next.name}
           </a>
         </div>
+        <Contact />
       </main>
+      <Footer />
     </>
   );
 }

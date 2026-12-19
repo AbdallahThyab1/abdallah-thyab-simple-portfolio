@@ -2,10 +2,19 @@
 
 import { useEffect, useState } from 'react';
 
-const links = ['Home', 'About', 'Expertise', 'Projects', 'Skills', 'Experience', 'Notes'];
+const links = ['Home', 'About', 'Expertise', 'Projects', 'Experience', 'Notes'];
 
 export default function Navigation({ project = false }: { project?: boolean }) {
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: PointerEvent) {
+      if (event.target instanceof Element && !event.target.closest('.header')) setOpen(false);
+    }
+    document.addEventListener('pointerdown', dismiss);
+    return () => document.removeEventListener('pointerdown', dismiss);
+  }, [open]);
+
   const [current, setCurrent] = useState(project ? 'projects' : 'home');
   useEffect(() => {
     if (project) return;
@@ -42,7 +51,7 @@ export default function Navigation({ project = false }: { project?: boolean }) {
           if ((event.target as Element).closest('a')) setOpen(false);
         }}
       >
-        <a className="brand" href="/#home" aria-label="Abdallah Thyab home">
+        <a className="brand" href="/#home" aria-label="AT. Abdallah Thyab home">
           <span className="brand-mark">
             AT<span>.</span>
           </span>
@@ -69,7 +78,7 @@ export default function Navigation({ project = false }: { project?: boolean }) {
         </nav>
         <a
           className="nav-contact"
-          href="/#contact"
+          href="#contact"
           aria-current={current === 'contact' ? 'location' : undefined}
         >
           Contact
